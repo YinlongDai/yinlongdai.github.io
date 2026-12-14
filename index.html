@@ -364,7 +364,8 @@ manageable distribution before executing the actual task.
       <td class="paper-thumb-td">
         <div class="one" style="margin-top: 30px;">
           <div class="two" id='civil_image' style="margin-top: -11px;"><video id="civil_video" class="js-preview-video" width=135% height=90% muted loop playsinline preload="none" style="border-radius: 45px; overflow: hidden;">
-          <source data-src="images/CIVIL.mp4" type="video/mp4">
+          <source data-src="images/CIVIL.mp4" type='video/mp4; codecs="hvc1.2.4.L90.B0"'>
+          <source data-src="images/CIVIL_sdr.mp4" type="video/mp4">
           Your browser does not support the video tag.
           </video></div>
 
@@ -517,7 +518,7 @@ manageable distribution before executing the actual task.
           <source data-src="images/plier_compressed_small.mp4" type="video/mp4" >
           Your browser does not support the video tag.
           </video></div>
-          <img src='images/plier_compressed_small.webp' width=216 height=122 style="padding-top: 0px; border-radius: 15px;">
+          <img src='images/plier_compressed_small.png' width=216 height=122 style="padding-top: 0px; border-radius: 15px;">
         </div>
         <script type="text/javascript">
           function plier_start() {
@@ -630,11 +631,12 @@ manageable distribution before executing the actual task.
   <script>
     function ensurePreviewVideoLoaded(videoEl) {
       if (!videoEl) return;
-      const sourceEl = videoEl.querySelector('source[data-src]');
-      if (sourceEl && !sourceEl.getAttribute('src')) {
+      const sourceEls = videoEl.querySelectorAll('source[data-src]:not([src])');
+      if (!sourceEls.length) return;
+      sourceEls.forEach((sourceEl) => {
         sourceEl.setAttribute('src', sourceEl.getAttribute('data-src'));
-        videoEl.load();
-      }
+      });
+      videoEl.load();
     }
 
     function setPreviewState(imageId, videoId, shouldShow) {
