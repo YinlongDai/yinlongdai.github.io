@@ -687,7 +687,7 @@ html[data-theme="dark"] .theme-toggle {
   }
   .intro-photo-td { text-align: center; padding-top: 64px !important; }
   .intro-photo-td img { width: 62% !important; max-width: 260px !important; }
-  .intro-photo-td .motto { margin-bottom: 0; }
+  .intro-photo-td .motto { margin-bottom: 0; font-size: 14px; }
   .intro-card { padding: 20px 20px; border-radius: 28px; }
   .name { font-size: 28px; }
 
