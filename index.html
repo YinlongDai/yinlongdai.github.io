@@ -18,7 +18,7 @@
     <meta name="twitter:site" content="@wxdyl0915">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="images/favicon/wrench-screwdriver-icon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=social-cards-20261214">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=mobile-20261214">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
 
   </head>
@@ -61,11 +61,11 @@
         <td style="padding:0px">
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr style="padding:0px">
-              <td style="padding:2.5%;width:40%;max-width:40%">
-                <a href="images/Generated_Image.jpeg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 35px;" alt="profile photo" src="images/Generated_Image.jpeg" class="hoverZoomLink" loading="eager" decoding="async" fetchpriority="high"></a>
+              <td class="intro-photo-td" style="padding:2.5%;width:40%;max-width:40%">
+                <a class="profile-photo-link" href="images/Generated_Image.jpeg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 35px;" alt="profile photo" src="images/Generated_Image.jpeg" class="hoverZoomLink" loading="eager" decoding="async" fetchpriority="high"><span class="photo-name" aria-hidden="true"><span class="photo-name-en">Dai, Yinlong</span><span class="photo-name-zh">戴尹龙</span></span></a>
                 <p class="motto">"A worshiper of science, <br> a slave to freedom."</p>
               </td>
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
+              <td class="intro-text-td" style="padding:2.5%;width:63%;vertical-align:middle">
                 <div class="intro-card">
                 <p class="name" style="text-align: center;">
                   Dai, Yinlong <br> 戴尹龙
@@ -82,17 +82,17 @@
 
             <tr style="padding:0px">
               <td colspan="2" style="padding:0 2.5% 2.5% 2.5%; width:100%; text-align:center;">
-                <p class="papertitle" style="text-align:center; margin-top:0;">
+                <p class="papertitle social-links" style="text-align:center; margin-top:0;">
                   <a class="mediatitle" href="mailto:daiyinlong@vt.edu">
-                    <img src="images/favicon/email.ico" width=20 height=18 alt="Email Icon" style="vertical-align:middle; margin-right:5px;">Email</a> &nbsp;|&nbsp;
+                    <img src="images/favicon/email.ico" width=20 height=18 alt="Email Icon" style="vertical-align:middle; margin-right:5px;">Email</a> <span class="link-sep" aria-hidden="true">&nbsp;|&nbsp;</span>
                   <a class="mediatitle" href="https://www.linkedin.com/in/yinlong-dai-28aa35168/">
-                    <img src="images/favicon/in.ico" width=23 height=23 alt="Linkedin Icon" style="vertical-align:middle; margin-right:5px;">LinkedIn</a> &nbsp;|&nbsp;
+                    <img src="images/favicon/in.ico" width=23 height=23 alt="Linkedin Icon" style="vertical-align:middle; margin-right:5px;">LinkedIn</a> <span class="link-sep" aria-hidden="true">&nbsp;|&nbsp;</span>
                   <a class="mediatitle" href="https://scholar.google.com/citations?hl=en&user=P7EJCgEAAAAJ">
-                    <img src="images/favicon/google_scholar.ico" width=19 height=19 alt="Scholar Icon" style="vertical-align:middle; margin-right:5px;">Scholar</a> &nbsp;|&nbsp;
+                    <img src="images/favicon/google_scholar.ico" width=19 height=19 alt="Scholar Icon" style="vertical-align:middle; margin-right:5px;">Scholar</a> <span class="link-sep" aria-hidden="true">&nbsp;|&nbsp;</span>
                   <a class="mediatitle" href="https://x.com/wxdyl0915">
-                    <img src="images/favicon/X.ico" width=21 height=21 alt="X Icon" style="vertical-align:middle; margin-right:5px;">X</a> &nbsp;|&nbsp;
+                    <img src="images/favicon/X.ico" width=21 height=21 alt="X Icon" style="vertical-align:middle; margin-right:5px;">X</a> <span class="link-sep" aria-hidden="true">&nbsp;|&nbsp;</span>
                   <a class="mediatitle" href="https://github.com/YinlongDai/">
-                    <img src="images/favicon/Github.ico" width=20 height=20 alt="Github Icon" style="vertical-align:middle; margin-right:5px;">GitHub</a> &nbsp;|&nbsp;
+                    <img src="images/favicon/Github.ico" width=20 height=20 alt="Github Icon" style="vertical-align:middle; margin-right:5px;">GitHub</a> <span class="link-sep" aria-hidden="true">&nbsp;|&nbsp;</span>
                   <a class="mediatitle" href="images/YinlongDai_CV.pdf">
                     <img src="images/favicon/doc.ico" width=25 height=25 alt="CV Icon" style="vertical-align:middle; margin-right:5px;">CV</a>
 
@@ -639,7 +639,10 @@ manageable distribution before executing the actual task.
       videoEl.load();
     }
 
+    let autoplayPreviewsActive = false;
+
     function setPreviewState(imageId, videoId, shouldShow) {
+      if (autoplayPreviewsActive) return; // phone autoplay controls playback instead
       const imageLayer = document.getElementById(imageId);
       const videoEl = document.getElementById(videoId);
       if (!imageLayer) return;
@@ -676,6 +679,63 @@ manageable distribution before executing the actual task.
       } else {
         window.addEventListener('resize', updateHeight);
       }
+    }
+
+    // Phone layout: copy each paper title onto its thumbnail.
+    function addThumbnailTitles() {
+      document.querySelectorAll('td.paper-text-td').forEach((textCell) => {
+        const title = textCell.querySelector('.papertitle');
+        const row = textCell.closest('tr');
+        const preview = row ? row.querySelector('.paper-thumb-td .one') : null;
+        if (!title || !preview || preview.querySelector('.thumb-title')) return;
+
+        const overlay = document.createElement('div');
+        overlay.className = 'thumb-title';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.textContent = title.textContent.replace(/\s+/g, ' ').trim();
+        preview.appendChild(overlay);
+
+        // Mark the original title (and its line break) so the phone layout can hide it.
+        const titleBlock = title.closest('a[href]') || title;
+        titleBlock.classList.add('paper-title-block');
+        let next = titleBlock.nextSibling;
+        while (next && next.nodeType === Node.TEXT_NODE && !next.textContent.trim()) next = next.nextSibling;
+        if (next && next.nodeName === 'BR') next.classList.add('paper-title-break');
+      });
+    }
+
+    // Phone layout: play each preview video while it is on screen.
+    function enableScrollAutoplay() {
+      const rows = Array.from(document.querySelectorAll('.paper-thumb-td')).map((cell) => ({
+        cell,
+        layer: cell.querySelector('.two'),
+        video: cell.querySelector('video.js-preview-video')
+      })).filter((item) => item.layer && item.video);
+
+      rows.forEach(({ layer, video }) => {
+        layer.style.display = 'block';
+        layer.style.opacity = '0';
+        video.muted = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.addEventListener('playing', () => { layer.style.opacity = '1'; });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const item = rows.find((r) => r.cell === entry.target);
+          if (!item) return;
+          if (entry.isIntersecting) ensurePreviewVideoLoaded(item.video);
+          if (entry.intersectionRatio >= 0.6) {
+            const playPromise = item.video.play();
+            if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+          } else {
+            item.video.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px', threshold: [0, 0.6] });
+
+      rows.forEach(({ cell }) => observer.observe(cell));
     }
 
     function linkPaperPreviews() {
@@ -803,7 +863,17 @@ manageable distribution before executing the actual task.
       linkPaperPreviews();
       sizeResearchScroll();
 
-      if (isMobileLike) {
+      const isPhoneLayout = window.matchMedia('(max-width: 700px)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      const autoplayOnScroll = isPhoneLayout && !prefersReducedMotion && !saveData && 'IntersectionObserver' in window;
+
+      addThumbnailTitles();
+
+      if (autoplayOnScroll) {
+        autoplayPreviewsActive = true;
+        enableScrollAutoplay();
+      } else if (isMobileLike) {
         document.querySelectorAll('.paper-thumb-td .two').forEach((previewLayer) => {
           previewLayer.style.display = 'none';
         });
