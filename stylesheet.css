@@ -346,13 +346,13 @@ body {
 }
 
 .paper-resource-code {
-  color: #16756b;
-  background: rgba(22, 117, 107, 0.08);
+  color: #4ca853; /* Collab lab green */
+  background: rgba(76, 168, 83, 0.08);
 }
 
 .paper-resource-arxiv {
-  color: #b45f06;
-  background: rgba(180, 95, 6, 0.08);
+  color: #f90; /* Collab lab orange */
+  background: rgba(255, 153, 0, 0.08);
 }
 
 .paper-resource-pdf {
