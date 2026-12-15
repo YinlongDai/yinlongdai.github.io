@@ -465,6 +465,23 @@ body {
   font-style: italic;
 }
 
+/* Full email address: keep its natural lowercase */
+.mediatitle-email {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* Desktop: nudge the photo down slightly so it sits level with the intro */
+@media (min-width: 701px) {
+  .intro-photo-td .profile-photo-link img { margin-top: 18px; }
+}
+
+/* Wide screens: English and Chinese name on one line */
+@media (min-width: 1100px) {
+  .name .name-break { display: none; }
+  .name .name-zh { margin-left: 0.15em; }
+}
+
 .name {
   padding-top: 20px;
   margin: 0;
