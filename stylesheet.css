@@ -334,11 +334,19 @@ body {
   font-synthesis: none;
 }
 
+/* One consistent row of capsules under every paper */
+.paper-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 10px;
+}
+
 .paper-resource {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  margin: 0 0.12em;
+  margin: 0;
   padding: 0.22em 0.65em 0.24em;
   border: 1px solid currentColor;
   border-radius: 999px;
@@ -400,11 +408,7 @@ body {
 
 /* Intro card next to profile photo */
 .intro-card {
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 35px; /* match profile image radius */
   padding: 22px 26px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.00);
 }
 
 .intro-card .name {
@@ -413,11 +417,15 @@ body {
 
 /* Reusable section card (Logs / Reading / etc.) */
 .section-card {
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 35px; /* match profile image radius */
-  padding: 18px 22px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.00);
+  padding: 0;
+}
+
+/* Thin book-style rule between sections */
+.section-rule {
+  border: 0;
+  color: inherit;
+  border-top: 1px solid currentColor;
+  margin: 0 0 22px;
 }
 
 /* Keep section titles aligned nicely inside cards */
@@ -427,13 +435,7 @@ body {
 
 /* Make Logs header less eye-catching */
 .logs-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.35em;
-  font-weight: 600;
-  opacity: 0.85;
-  line-height: 1;
+  margin-bottom: 0;
 }
 
 .logs-title-icon {
@@ -614,14 +616,7 @@ html[data-theme="dark"] a { color: #7ab7ff; }
 html[data-theme="dark"] a:focus,
 html[data-theme="dark"] a:hover { color: #ffd08a; }
 
-html[data-theme="dark"] .intro-card,
-html[data-theme="dark"] .section-card {
-  background: rgba(22, 25, 33, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow:
-    0 12px 34px rgba(0, 0, 0, 0.55),
-    0 1px 0 rgba(255, 255, 255, 0.05) inset;
-}
+
 
 html[data-theme="dark"] .motto { color: rgba(255, 255, 255, 0.72); }
 html[data-theme="dark"] .papertitle,
@@ -724,7 +719,7 @@ html[data-theme="dark"] .theme-toggle {
   .intro-photo-td { text-align: center; padding-top: 64px !important; }
   .intro-photo-td img { width: 62% !important; max-width: 260px !important; }
   .intro-photo-td .motto { margin-bottom: 0; font-size: 14px; }
-  .intro-card { padding: 20px 20px; border-radius: 28px; }
+  .intro-card { padding: 20px 20px; }
   .name { font-size: 28px; }
 
   /* Link row: wrap into neat pills, no separators */
@@ -744,7 +739,7 @@ html[data-theme="dark"] .theme-toggle {
 
   /* Section padding */
   td[style*="padding:20px"] { padding: 12px 16px !important; }
-  .section-card { padding: 16px 18px; border-radius: 24px; }
+  .section-card { padding: 0; }
   h2 { font-size: 22px; }
   #research-heading img,
   .section-card h2 img[width="60"] { width: 44px; height: 44px; }
@@ -786,7 +781,6 @@ html[data-theme="dark"] .theme-toggle {
   }
   .paper-text-td { padding: 12px 2px 0 !important; }
   .papertitle { font-size: 17px; }
-  .paper-resource { margin: 4px 0.12em; }
   .fov-preview-labels { font-size: 8px; }
 
   /* Paper title over the media, on a feathered dark fade */
@@ -889,10 +883,7 @@ html[data-theme="dark"] .theme-toggle {
   .paper-authors a,
   .paper-authors strong { font-size: 14px; }
   .paper-venue { font-size: 13.5px; }
-  .paper-resource {
-    margin: 6px 0.1em 0;
-    font-size: 13px;
-  }
+  .paper-resource { font-size: 13px; }
   .thumb-title {
     padding: 36px 12px 10px;
     font-size: 15px;
