@@ -18,7 +18,7 @@
     <meta name="twitter:site" content="@wxdyl0915">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="images/favicon/wrench-screwdriver-icon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=book-20261215">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=book-20261215b">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
 
   </head>
@@ -739,7 +739,7 @@ manageable distribution before executing the actual task.
     // passes, every square is carried outward while it grows and shrinks again.
     function enableGridRipple() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const CELL = 14, RADIUS = 76, DURATION = 1500;
+      const CELL = 14, RADIUS = 76, DURATION = 900;
       const MAX_SQUARE = 10, SPREAD = 26, CARRY = 9, OPACITY = 0.17;
       const SIZE = (RADIUS + CELL * 2) * 2;
       let down = null;
@@ -872,6 +872,14 @@ manageable distribution before executing the actual task.
       const STORAGE_KEY = 'site-theme';
       const btn = document.getElementById('theme-toggle');
       const icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
+      // Chrome's auto dark mode changes what the "canvas" color computes to
+      const probe = document.createElement('div');
+      probe.style.cssText = 'display:none; color-scheme:light; background-color:canvas';
+      document.body.appendChild(probe);
+      const autoDark = getComputedStyle(probe).backgroundColor !== 'rgb(255, 255, 255)';
+      probe.remove();
+      document.documentElement.classList.toggle('auto-dark', autoDark);
+
       const media = window.matchMedia('(prefers-color-scheme: dark)');
       // Treat only true touch-first devices as mobile interaction mode.
       const isMobileLike = window.matchMedia('(hover: none) and (pointer: coarse)').matches;

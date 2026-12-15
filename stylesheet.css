@@ -583,9 +583,16 @@ html[data-theme="dark"] .theme-toggle {
     left: calc(50% - 580px);
     display: flex;
     flex-direction: column;
-    border-left: 1px solid rgba(0, 0, 0, 0.18);
+    border-left: 1px solid rgba(0, 0, 0, 0.38);
   }
-  html[data-theme="dark"] .contents { border-left-color: rgba(255, 255, 255, 0.22); }
+  /* auto-dark: set in JS when Chrome's auto dark mode darkens the page. "only dark"
+     stops it from also recoloring this list, which made the line hard to see. */
+  html[data-theme="dark"] .contents,
+  html.auto-dark .contents {
+    color-scheme: only dark;
+    color: rgba(255, 255, 255, 0.88);
+    border-left-color: rgba(255, 255, 255, 0.4);
+  }
   .contents a {
     position: relative;
     padding: 7px 12px 7px 18px;
@@ -601,18 +608,19 @@ html[data-theme="dark"] .theme-toggle {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -1.5px;
-    width: 2px;
-    background: currentColor;
+    left: -2px;
+    border-left: 3px solid currentColor;
     transform: scaleY(0);
     transition: transform 0.25s ease;
   }
   .contents a[aria-current]::before { transform: scaleY(1); }
   .contents a[aria-current] { color: inherit; }
-  html[data-theme="dark"] .contents a:not([aria-current]) { color: rgba(255, 255, 255, 0.55); }
+  html[data-theme="dark"] .contents a:not([aria-current]),
+  html.auto-dark .contents a:not([aria-current]) { color: rgba(255, 255, 255, 0.55); }
   .contents a:hover,
   .contents a:focus-visible,
-  html[data-theme="dark"] .contents a:not([aria-current]):hover { color: #f09228; }
+  html[data-theme="dark"] .contents a:not([aria-current]):hover,
+  html.auto-dark .contents a:not([aria-current]):hover { color: #f09228; }
   h2[id] { scroll-margin-top: 48px; }
 }
 
