@@ -18,7 +18,7 @@
     <meta name="twitter:site" content="@wxdyl0915">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="images/favicon/wrench-screwdriver-icon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=book-20261215b">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=book-20261219">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
 
   </head>
@@ -756,7 +756,11 @@ manageable distribution before executing the actual task.
         const ctx = canvas.getContext('2d');
         ctx.scale(scale, scale);
         ctx.translate(SIZE / 2, SIZE / 2);
-        ctx.fillStyle = getComputedStyle(document.body).color;
+        // With Chrome's auto dark mode the page looks dark, so use the dark-mode color
+        const root = document.documentElement;
+        ctx.fillStyle = root.getAttribute('data-theme') !== 'dark' && root.classList.contains('auto-dark')
+          ? 'rgba(255, 255, 255, 0.88)'
+          : getComputedStyle(document.body).color;
         const start = performance.now();
         const reach = Math.ceil(RADIUS / CELL);
 
